@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Cinema Empire Idle</title>
+<style>
+:root{--bg:#1a0d14;--card:#2b1520;--card2:#3a1c2a;--gold:#f5b942;--red:#e03131;--txt:#f7e9d7;--dim:#c9a8a0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#2a0f1a,#140a10 60%,#0d070c);color:var(--txt);min-height:100vh}
+#app{max-width:480px;margin:0 auto;padding:12px 12px 90px}
+.top{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#2a0f1a 85%,transparent);padding:8px 0 10px}
+.money{font-size:1.5em;font-weight:800;color:var(--gold);text-shadow:0 2px 8px #000}
+.stats{font-size:.85em;color:var(--dim);margin-top:2px;display:flex;gap:14px}
+.marquee{margin:10px 0;background:#000;border:2px solid var(--gold);border-radius:10px;padding:10px 12px;color:var(--gold);font-weight:700;font-size:.9em;white-space:nowrap;overflow:hidden;text-overflow:clip;letter-spacing:.5px;box-shadow:0 0 18px rgba(245,185,66,.15)}
+.tabs{display:flex;gap:6px;margin:10px 0}
+.tabbtn{flex:1;padding:9px 4px;border:1px solid #5a2738;background:var(--card);color:var(--dim);border-radius:10px;font-size:.85em;font-weight:700;cursor:pointer}
+.tabbtn.on{background:var(--red);color:#fff;border-color:var(--red)}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid #5a2738;border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.row{display:flex;justify-content:space-between;align-items:center}
+.ttl{font-weight:800;font-size:1em}
+.lvl{color:var(--gold);font-size:.8em;font-weight:700}
+.sub{color:var(--dim);font-size:.85em;margin:4px 0 10px}
+.buy{width:100%;padding:11px;border:none;border-radius:10px;background:var(--red);color:#fff;font-weight:800;font-size:.95em;cursor:pointer}
+.buy:disabled{background:#4a2430;color:#8a5a66}
+.buy.onfilm{background:#2e7d32}
+#promo{position:fixed;bottom:64px;left:50%;transform:translateX(-50%);z-index:9;padding:12px 22px;border:none;border-radius:999px;background:linear-gradient(90deg,#f5b942,#e03131);color:#fff;font-weight:800;box-shadow:0 6px 20px rgba(224,49,49,.45);cursor:pointer;font-size:.95em}
+#promo:disabled{filter:grayscale(.7) brightness(.7)}
+#promo.hot{animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.06)}}
+#toasts{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:20;display:flex;flex-direction:column;gap:6px;width:min(92vw,440px)}
+.toast{background:#fff;color:#1a0d14;padding:10px 14px;border-radius:10px;font-weight:700;font-size:.85em;box-shadow:0 8px 24px rgba(0,0,0,.5);animation:drop .3s ease}
+.toast.out{opacity:0;transition:opacity .4s}
+@keyframes drop{from{transform:translateY(-10px);opacity:0}to{transform:translateY(0);opacity:1}}
+.foot{text-align:center;color:#7a5560;font-size:.75em;margin-top:20px}
+.foot button{background:none;border:1px solid #5a2738;color:#8a5a66;border-radius:8px;padding:6px 12px;font-size:.85em;cursor:pointer;margin-top:6px}
+</style>
+</head>
+<body>
+<div id="app">
+ <div class="top">
+  <div class="money" id="money">Rp 0</div>
+  <div class="stats"><span id="rate">+0/detik</span><span id="occ">Okupansi 55%</span></div>
+ </div>
+ <div class="marquee">🎬 <span id="marquee">SEDANG TAYANG</span></div>
+ <div class="tabs">
+  <button class="tabbtn on" id="tb-layar" onclick="showTab('layar')">🎬 Layar</button>
+  <button class="tabbtn" id="tb-kantin" onclick="showTab('kantin')">🍿 Kantin</button>
+  <button class="tabbtn" id="tb-film" onclick="showTab('film')">🎞 Film</button>
+  <button class="tabbtn" id="tb-tentang" onclick="showTab('tentang')">ℹ️</button>
+ </div>
+ <div id="layar"></div>
+ <div id="kantin" style="display:none"></div>
+ <div id="film" style="display:none"></div>
+ <div id="tentang" style="display:none">
+  <div class="card"><div class="ttl">🎬 Cinema Empire Idle</div><div class="sub" style="margin-top:8px">
+   Kelola bioskopmu: buka layar baru, upgrade kapasitas, beli hak tayang film, rajakan kantin dan promosi. Pendapatan jalan terus walau game ditutup (setengah kecepatan, maks 12 jam).</div></div>
+  <div class="foot">Progress tersimpan otomatis di browser ini<br><button onclick="resetGame()">Reset progres</button></div>
+ </div>
+</div>
+<button id="promo" onclick="promo()">📣 Promo Kilat (2x, 30 detik)</button>
+<div id="toasts"></div>
+<script src="game.js?v=1"></script>
+</body>
+</html>
